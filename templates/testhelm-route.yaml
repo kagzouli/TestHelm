@@ -1,0 +1,17 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: testhelm-route
+  namespace: {{ .Release.Namespace | quote }}
+spec:
+  host: {{ .Values.testhelm.hostname }}
+  path: /
+  to:
+    kind: Service
+    name: testhelmservice
+    weight: 100      # 100% traffic
+  port:
+    targetPort: testhelm
+  tls:
+    termination: edge                 # OpenShift router handles TLS
+    insecureEdgeTerminationPolicy: Redirect  # redirect HTTP -> HTTPS
