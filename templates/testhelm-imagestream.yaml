@@ -1,0 +1,13 @@
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  name: testhelis 
+  namespace: {{ .Release.Namespace | quote }}
+spec:
+  tags:
+    - name: "1.24"
+      from:
+        kind: DockerImage
+        name: registry.redhat.io/ubi9/nginx-124:latest
+      importPolicy:
+        scheduled: false

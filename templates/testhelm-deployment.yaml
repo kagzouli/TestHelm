@@ -33,7 +33,7 @@ spec:
         runAsNonRoot: true
       containers:
         - name: testhelm
-          image: registry.redhat.io/ubi9/nginx-124
+          image: testhelis:1.24
           imagePullPolicy: IfNotPresent
           command: ["nginx"]
           args: ["-g", "daemon off;"]
