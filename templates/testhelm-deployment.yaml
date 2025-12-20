@@ -33,7 +33,7 @@ spec:
         runAsNonRoot: true
       containers:
         - name: testhelm
-          image: testhelis:1.24
+          image: image-registry.openshift-image-registry.svc:5000/testhelm/testhelis:1.24
           imagePullPolicy: IfNotPresent
           command: ["nginx"]
           args: ["-g", "daemon off;"]
