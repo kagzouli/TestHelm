@@ -4,6 +4,8 @@ metadata:
   name: testhelis 
   namespace: {{ .Release.Namespace | quote }}
 spec:
+  lookupPolicy:
+    local: true
   tags:
     - name: "1.24"
       from:
