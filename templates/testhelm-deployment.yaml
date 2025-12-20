@@ -31,6 +31,7 @@ spec:
     spec:
       securityContext:
         runAsNonRoot: true
+        runAsUser: 1001
       containers:
         - name: testhelm
           image: image-registry.openshift-image-registry.svc:5000/testhelm/testhelis:1.24
@@ -45,10 +46,10 @@ spec:
           resources:
             requests:
               cpu: 50m
-              memory: 128Mi
+              memory: 64Mi
             limits:
               cpu: 1
-              memory: 128Mi
+              memory: 64Mi
           livenessProbe:
             httpGet:
               scheme: HTTP
